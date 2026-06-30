@@ -1,0 +1,149 @@
+/* ============================================================
+   TMA – The Multi Academy · Market Selection Wizard
+   Single premium DARK theme — matches the TMA student portal
+   ============================================================ */
+
+:root {
+  /* Surfaces — deep, luxurious near-black */
+  --bg-page: #141414; /* global page background */
+  --bg-page-2: #1c1c1c;
+  --surface: #1c1c1c; /* main content card (slightly lighter than page) */
+  --surface-soft: #242424; /* inputs / options / sub-cards */
+
+  /* Ink — sharp off-white, high readability */
+  --ink-900: #f6f4ef; /* headings & primary questions */
+  --ink-700: #d8d4ca; /* body text */
+  --ink-500: #9a948a; /* muted secondary / explanations */
+  --ink-300: #6f6a60; /* placeholders / hints */
+
+  /* Gold — the single sharp accent */
+  --gold: #c5a253;
+  --gold-strong: #d6b96b; /* brighter gold for hover / accents on dark */
+  --gold-soft: #6b5a32;
+  --gold-tint: rgba(197, 162, 83, 0.13);
+
+  /* Elegant thin borders in muted gold/bronze */
+  --line: rgba(197, 162, 83, 0.16); /* card / divider hairlines */
+  --line-strong: rgba(197, 162, 83, 0.32); /* input / option outlines */
+  --hairline-gold: rgba(197, 162, 83, 0.32); /* header underline */
+
+  /* Semantic (muted, on dark) */
+  --success: #6fae7e;
+  --success-tint: rgba(47, 138, 91, 0.18);
+  --warning: #d6a455;
+  --warning-tint: rgba(192, 132, 47, 0.18);
+  --error: #d9685c;
+  --error-tint: rgba(192, 57, 43, 0.18);
+  --info: #6f9fb8;
+
+  /* Theme-fixed tokens (text/surfaces that must stay constant) */
+  --on-gold: #141414; /* text/icon on a gold fill — always dark */
+  --code-bg: #0d0d0d; /* markdown preview block */
+  --code-fg: #e8e4da;
+
+  /* Fonts — clean sans only */
+  --font-body: 'Heebo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-head: 'Heebo', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-latin: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 18px 48px -16px rgba(0, 0, 0, 0.7);
+  --ring-gold: 0 0 0 3px rgba(197, 162, 83, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-page);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink-700);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* ============================================================
+   Print-to-PDF — show only the dark report, keep brand colors
+   ============================================================ */
+
+/* The print node is hidden on screen, revealed only when printing. */
+.tma-print {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: #141414 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide the live app; show only the report node. */
+  body > *:not(.tma-print) {
+    display: none !important;
+  }
+  .tma-print {
+    display: block !important;
+  }
+
+  /* Force backgrounds/colors to print (keeps the premium dark design). */
+  .tma-print,
+  .tma-print * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Avoid splitting a section card across pages. */
+  .tma-print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Full-bleed dark pages (no white hardware margins in Save-as-PDF). */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
